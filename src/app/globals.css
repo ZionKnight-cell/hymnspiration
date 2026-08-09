@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Palette is intentionally dark and high contrast: the app is used on phones in
+ * a dimly lit room, so a light theme would be uncomfortably bright.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #0b0f19;
+  --color-surface: #151b28;
+  --color-surface-raised: #1e2636;
+  --color-line: #2c3648;
+  --color-ink: #f4f7fb;
+  --color-ink-muted: #a7b2c5;
+  --color-accent: #f0b429;
+  --color-accent-ink: #241a02;
+  --color-danger: #f4737a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  /* Keep tap highlights subtle rather than flashing large blue blocks. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Respect users who ask for less motion; the app uses very little anyway. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
